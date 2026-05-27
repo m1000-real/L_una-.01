@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L-uNa_ Store</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <section class="gate" id="gate">
+    <div class="gate-bg f1"></div>
+    <div class="gate-bg f2"></div>
+
+    <div class="gate-logo">
+      <div class="logo-star">✦</div>
+      <h1>L-uNa_</h1>
+      <p>Anime Cosplay Store</p>
+    </div>
+
+    <div class="gate-actions" id="gateActions">
+      <button class="gate-card jelly" data-panel="registerPanel">
+        <strong>Müşteri Kayıt</strong>
+        <span>İlk defa alışveriş yapacak müşteriler için</span>
+      </button>
+      <button class="gate-card jelly" data-panel="customerLoginPanel">
+        <strong>Müşteri Giriş</strong>
+        <span>Kayıtlı müşteri girişi</span>
+      </button>
+      <button class="gate-card jelly" data-panel="adminLoginPanel">
+        <strong>Admin Giriş</strong>
+        <span>Yönetici özel giriş alanı</span>
+      </button>
+    </div>
+
+    <div class="gate-panel hidden" id="registerPanel">
+      <button class="back-btn" data-back>← Geri</button>
+      <h2>Müşteri Kayıt</h2>
+      <form id="registerForm">
+        <input id="regName" placeholder="İsim" required>
+        <input id="regSurname" placeholder="Soyisim" required>
+        <input id="regAge" type="number" min="1" max="120" placeholder="Yaş" required>
+        <input id="regPassword" type="password" placeholder="Şifre oluştur" required>
+        <button class="btn jelly" type="submit">Kayıt Ol ve Siteye Gir</button>
+      </form>
+    </div>
+
+    <div class="gate-panel hidden" id="customerLoginPanel">
+      <button class="back-btn" data-back>← Geri</button>
+      <h2>Müşteri Giriş</h2>
+      <form id="customerLoginForm">
+        <input id="loginFullName" placeholder="İsim Soyisim" required>
+        <input id="loginPassword" type="password" placeholder="Şifre" required>
+        <button class="btn jelly" type="submit">Giriş Yap ve Siteye Gir</button>
+      </form>
+    </div>
+
+    <div class="gate-panel hidden" id="adminLoginPanel">
+      <button class="back-btn" data-back>← Geri</button>
+      <h2>Admin Giriş</h2>
+      <form id="adminLoginForm">
+        <input id="adminNick" placeholder="Admin nickname" required>
+        <input id="adminPassword" type="password" placeholder="Admin şifresi" required>
+        <button class="btn jelly" type="submit">Admin Olarak Siteye Gir</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="site hidden" id="site">
+    <header>
+      <div class="container nav">
+        <a class="logo" href="#">✦ <span>L-uNa_</span></a>
+        <nav>
+          <a href="#products">Ürünler</a>
+          <a href="#payment">Ödeme</a>
+          <a href="#about">Hakkımızda</a>
+        </nav>
+        <div class="nav-right">
+          <span id="sessionLabel">Giriş yapıldı</span>
+          <button class="pill" id="logoutButton">Çıkış</button>
+          <button class="pill" id="cartButton">🛍 Sepet</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Anime drop sistemi</p>
+          <h2>Japon kültürü ve anime ürünleri için L-uNa_ mağazası.</h2>
+          <p>Cosplay ürünleri, anime tişörtleri, Kawaii parçalar ve sokak stili ürünleri tek yerde.</p>
+        </div>
+        <div class="hero-card">
+          <h3>L-uNa_ özel alışveriş alanı</h3>
+          <p>Müşteri normal ürünleri görür. Admin de aynı siteyi görür ama sağ alt köşede özel admin paneli açılır.</p>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="section-head">
+          <p class="eyebrow">Ürün arama</p>
+          <h2>L-uNa_ Ürünleri</h2>
+        </div>
+
+        <input class="search" id="searchInput" placeholder="Ürün ara: Toji, Reze, tişört, cosplay...">
+
+        <div class="grid two products">
+          <article class="product" data-search="reze chainsaw man cosplay kostüm">
+            <img src="https://images.unsplash.com/photo-1614583225154-5fcdda07019e?q=80&w=1200&auto=format&fit=crop">
+            <div>
+              <h3>Chainsaw Man Reze Cosplay Kostümü</h3>
+              <p>Likra, çok renkli, Kawaii tarz cosplay ürünü.</p>
+              <strong>₺1.499,99</strong>
+              <button class="btn jelly buy" data-product-id="reze">Şimdi Al</button>
+            </div>
+          </article>
+
+          <article class="product" data-search="toji fushiguro behind siyah anime t-shirt tişört">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop">
+            <div>
+              <h3>Toji Fushiguro Behind Baskılı Siyah Anime T-Shirt</h3>
+              <p>Siyah, pamuklu, unisex, S / M / L / XL beden.</p>
+              <strong>₺899,90</strong>
+              <button class="btn jelly buy" data-product-id="toji">Şimdi Al</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="payment">
+        <div class="section-head">
+          <p class="eyebrow">Ödeme</p>
+          <h2>IBAN ve Kart Ödeme</h2>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>IBAN ile Ödeme</h3>
+            <p>Alıcı: <b>Bulut Aksoy</b></p>
+            <p>IBAN: <b>TR91 0006 2000 2070 0006 6429 36</b></p>
+            <p>Açıklama No: <b>638978</b></p>
+          </div>
+          <div class="card">
+            <h3>Kart ile Ödeme</h3>
+            <p>Kart bilgileri sitede tutulmaz. Gerçek yayında iyzico, PayTR, Stripe gibi güvenli ödeme sağlayıcı kullanılır.</p>
+            <button class="btn jelly">Güvenli Kart Ödeme Sayfasına Git</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head">
+          <p class="eyebrow">Site hakkında</p>
+          <h2>L-uNa_ Bilgi Alanı</h2>
+        </div>
+        <div class="grid three">
+          <div class="card"><h3>Yurtdışı Tedarik</h3><p>Anime, cosplay ve Japon sokak modası ürünleri için tedarik mantığı.</p></div>
+          <div class="card"><h3>Güvenli İşlem</h3><p>Sipariş kayıtları admin tarafında tutulur, müşteri normal panelde göremez.</p></div>
+          <div class="card"><h3>Müşteri Odaklı</h3><p>Beden, renk, iade ve ürün sorularında açık bilgilendirme.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <button class="admin-float hidden" id="adminFloat">Admin Panel</button>
+
+    <div class="admin-drawer hidden" id="adminDrawer">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">Sadece admin</p>
+          <h2>Admin Panel Kayıt Alanı</h2>
+        </div>
+        <button class="close-btn" id="closeAdminDrawer">×</button>
+      </div>
+      <div id="customerFiles" class="customer-files"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Mesaj</div>
+  <script src="/app.js"></script>
+</body>
+</html>
